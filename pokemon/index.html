@@ -1,0 +1,59 @@
+<!-- retry
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pokemon</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pokémon Discoverer</title>
+  </head>
+  <body>
+    <!-- Catch Form -->
+    <form id="capture-form">
+      <h2>Capture a Discovered Pokémon</h2>
+
+      <div>
+        <label for="name">Name</label>
+        <input id="name" name="name" required />
+      </div>
+
+      <div>
+        <label for="types">Types</label>
+        <input id="types" name="types" required />
+      </div>
+
+      <div>
+        <label for="isFavorite">Favorite?</label>
+        <input type="checkbox" id="isFavorite" name="isFavorite" />
+      </div>
+
+      <button type="submit">Capture Pokémon</button>
+    </form>
+
+    <!-- Messages -->
+    <p id="error"></p>
+    <p id="success"></p>
+
+    <!-- Discover Button -->
+    <button id="discover-button">Discover Random Pokémon</button>
+
+    <!-- Discovered List -->
+    <ul id="discovered-list"></ul>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
