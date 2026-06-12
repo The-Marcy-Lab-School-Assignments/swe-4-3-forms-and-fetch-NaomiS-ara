@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokéCatch</title>
+  </head>
+  <body>
+    <h1>PokéCatch</h1>
+
+    <!-- Catch Form -->
+    <h2>Catch a Pokémon</h2>
+    <form id="catch-form">
+      <div>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" />
+      </div>
+      <div>
+        <label for="types">Types</label>
+        <input type="text" id="types" name="types" />
+      </div>
+      <div>
+        <label for="isFavorite">Favorite?</label>
+        <input type="checkbox" id="isFavorite" name="isFavorite" />
+      </div>
+      <button type="submit">Catch Pokémon</button>
+    </form>
+
+    <!-- Status messages -->
+    <p id="error"></p>
+    <p id="success"></p>
+
+    <!-- Discover section -->
+    <h2>Discovered Pokémon</h2>
+    <button id="discover-button">Discover New Pokémon</button>
+    <ul id="discovered-list"></ul>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

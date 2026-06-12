@@ -5,10 +5,10 @@
 The following code logs `undefined` in the second `.then()`. Identify the bug and fix it.
 
 ```js
-fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
+fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
   .then((response) => {
     if (!response.ok) throw Error(`Fetch failed.`);
-    const readingPromise = response.json();
+    return response.json(); //fixed bug
   })
   .then((data) => {
     console.log(data); // undefined!
@@ -17,14 +17,13 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
 ```
 
 **Your Answer:**
-
+The first **.then** isn't returning anything so the next **.then** isn't being passed a value.
 
 ## Question 2: Development Servers and CORS
 
 A student opens their `index.html` file directly in the browser (using the `file://` protocol). Their `<script type="module">` tag and `fetch()` call both fail. Explain why, and what they should do instead.
 
-**Your Answer:**
-
+**Your Answer:** They both failed because opening a page with the file:// protocol does not run it through a web server, and modern browsers apply strict security rules in that context.
 
 ## Question 3: The `fetch` Response Object
 
@@ -35,9 +34,13 @@ const response = await fetch(url);
 const data = await response.json();
 ```
 
-**Your Answer:**
-
-
+**Your Answer:** We check response.ok because **fetch()** only rejects the promise for network-level failures, not for HTTP error responses.
+If the server responds with:
+404 Not Found
+500 Internal Server Error
+403 Forbidden
+any other non-2xx status
+…the **fetch()** call still resolves successfully. That means **.catch()** will not run, and your code will try to read the body as if everything worked.
 
 ## Question 4: Async/Await Conversion
 
@@ -45,7 +48,7 @@ Rewrite the following `.then()`-based code using `async`/`await` with `try`/`cat
 
 ```js
 const getJoke = () => {
-  return fetch('https://v2.jokeapi.dev/joke/Programming?type=twopart')
+  return fetch("https://v2.jokeapi.dev/joke/Programming?type=twopart")
     .then((response) => {
       if (!response.ok) throw Error(`Fetch failed. ${response.status}`);
       return response.json();
@@ -61,24 +64,42 @@ const getJoke = () => {
 
 **Your Answer:**
 
+```js
+const getJoke = async () => {
+  try {
+    const response = await fetch(
+      "https://v2.jokeapi.dev/joke/Programming?type=twopart",
+    );
 
+    if (!response.ok) {
+      throw new Error(`Fetch failed. ${response.status}`);
+    }
+
+    const data = await response.json();
+    return { data, error: null };
+  } catch (error) {
+    return { data: null, error };
+  }
+};
+```
 
 ## Question 5: `event.preventDefault()` and Form Handling
 
 A student writes a form handler but the data never displays. Their code:
 
 ```js
-form.addEventListener('submit', (event) => {
+form.addEventListener("submit", (event) => {
   const name = form.elements.name.value;
-  document.querySelector('#output').textContent = name;
+  document.querySelector("#output").textContent = name;
 });
 ```
 
 What is wrong? What happens when they click submit, and how do they fix it?
 
-**Your Answer:**
+**Your Answer:** Nothing is stopping the form’s default behavior. When the user clicks Submit, the browser submits the form and reloads (or navigates away from) the page. That refresh happens immediately, so the text you set in #output disappears before the user can see it.
 
-
+**How to fix it**
+Prevent the default submit action inside the handler. Now the page stays put, and the entered name displays correctly.
 
 ## Question 6: Putting It All Together
 
@@ -96,4 +117,17 @@ The steps below describe how to build a form that fetches Pokemon data from `htt
 - J. Create the HTML form with a name input and output elements for displaying results
 
 **Your Answer:**
+J → E → B → G → H → C → A → D → F → I
+This order works because:
 
+J — Build the form and output area first.
+E — Listen for the form submission.
+B — Stop the default page reload.
+G — Read the Pokémon name from the input.
+H — Send the fetch() request using that name.
+C — Check if the HTTP response succeeded.
+A — Parse the JSON body.
+D — Display the Pokémon data in the DOM.
+F — If anything fails, show an error message.
+I — Clear the form for the next search.
+That flow mirrors how the browser actually processes the interaction: setup → submit → request → validate → parse → render → cleanup.
